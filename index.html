@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لينتي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: white;
+    font-family: 'Amiri', serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* PASSWORD SCREEN */
+#passwordScreen {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+
+/* MAIN CONTENT */
+#mainContent {
+    display: none;
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 40px;
+}
+
+#typedText {
+    font-size: 24px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+/* GALLERY */
+.gallery {
+    margin-top: 50px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.gallery img {
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,77,109,0.5);
+    transition: transform 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* HEART ANIMATION */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    color: #ff4d6d;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-800px) scale(1.8);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PASSWORD -->
+<div id="passwordScreen">
+    <h2>اكتبي كلمة السر ❤️</h2>
+    <input type="password" id="passwordInput" placeholder="كلمة السر">
+    <button onclick="checkPassword()">بعشقك</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+    <h1>لينة قلبي ❤️</h1>
+    <div id="typedText"></div>
+
+    <div class="gallery" id="gallery">
+        <img src="fl1.jpg" alt="نحن">
+        <img src="fl2.jpg" alt="نحن">
+        <img src="fl3.jpg" alt="نحن">
+    </div>
+</div>
+
+<script>
+
+/* PASSWORD CHECK */
+function checkPassword() {
+    const password = document.getElementById("passwordInput").value;
+
+    if(password === "Mwaaah") {  // 🔐 Ändra lösenord här om du vill
+
+        explodeHearts();
+
+        setTimeout(() => {
+            document.getElementById("passwordScreen").style.display = "none";
+            document.getElementById("mainContent").style.display = "block";
+            document.getElementById("bgMusic").play();
+            typeWriter();
+        }, 2000);
+
+    } else {
+        alert("كلمة السر غير صحيحة ❤️");
+    }
+}
+
+/* HEART EXPLOSION */
+function explodeHearts() {
+    for (let i = 0; i < 80; i++) {
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart");
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-50px";
+        heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }
+}
+
+/* TYPEWRITER EFFECT */
+const text = `ليس لنا يومٌ واحد نحتفل فيه بالحب…
+فنحن نعيش الحب في كل يوم.
+
+يا لين،
+
+في كل يوم يمر، أحمدُ الله لأنكِ في حياتي.
+وفي كل يوم، أدعو الله بصمتٍ أن تكوني لي يومًا…
+لي إلى الأبد.
+
+أنتِ لستِ فقط من أحب،
+أنتِ سكينتي،
+وضحكتي،
+ومأمني.
+
+معكِ تصبح الحياة أهدأ،
+وأخفّ،
+وأجمل.
+
+ومهما كان التاريخ في التقويم،
+فكل يومٍ معكِ هو يوم حب.`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    } else {
+        document.getElementById("gallery").style.opacity = "1";
+    }
+}
+
+</script>
+
+</body>
+</html>
